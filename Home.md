@@ -63,7 +63,7 @@ Now let's put some button inside
         id      : 'main-toolbar',
         buttons : [
           {
-            id          : 'select',
+            id          : 'smile-btn',
             className   : 'fa fa-smile-o',
             attributes  : { title: 'Smile' }
           }
