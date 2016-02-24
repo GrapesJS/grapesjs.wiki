@@ -83,7 +83,7 @@ Yeah, the button is pretty nice and happy, but useless without any command assig
 > Buttons API Reference cooming soon
 
 
-Assign commands is pretty easy, but before you should define one or use one of defaults ([Built-in commands](./Built-in\ commands.md)). So in this case we gonna create a new one.
+Assign commands is pretty easy, but before you should define one or use one of defaults ([Built-in commands](./Built-in-commands)). So in this case we gonna create a new one.
 
 ```js
 ...
