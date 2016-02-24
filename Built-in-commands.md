@@ -11,3 +11,6 @@
 - `sw-visibility` Toggle dotted borders around components
 - `open-layers` Open Layer Manager
 - `open-sm` Open Style Manager
+
+
+The [demo here](http://grapesjs.com/demo.html) use pretty much all of them
