@@ -50,7 +50,7 @@ In this example we set a panel with 'main-toolbar' as an id and after the render
 
 [[img/new-panel.png]]
 
-> Panels API Reference cooming soon
+> Panels API Reference coming soon
 
 
 Now let's put some button inside
@@ -80,7 +80,7 @@ If we refresh the page we might see some changes ('fa fa-smile-o' are from FontA
 
 Yeah, the button is pretty nice and happy, but useless without any command assigned, if you click on it nothing gonna happen.
 
-> Buttons API Reference cooming soon
+> Buttons API Reference coming soon
 
 
 Assign commands is pretty easy, but before you should define one or use one of defaults ([Built-in commands](./Built-in-commands)). So in this case we gonna create a new one.
@@ -125,7 +125,7 @@ As you see we added a new command `helloWorld` and used its `id` as an identifie
 [[img/btn-clicked.png]]
 
 
-> Commands API Reference cooming soon
+> Commands API Reference coming soon
 
 
 Check the [demo](http://grapesjs.com/demo.html) for more complete usage of panels, buttons and built-in commands.
