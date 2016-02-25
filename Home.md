@@ -93,7 +93,7 @@ Assign commands is pretty easy, but before you should define one or use one of d
         id      : 'main-toolbar',
         buttons : [
           {
-            id          : 'select',
+            id          : 'smile-btn',
             className   : 'fa fa-smile-o',
             attributes  : { title: 'Smile' },
             command     : 'helloWorld',
