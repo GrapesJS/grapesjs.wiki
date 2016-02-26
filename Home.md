@@ -189,4 +189,4 @@ Now you should be able to see blocks inside canvas.
 
 You could add other commands to enable to iteract with blocks. Check [Built-in commands](./Built-in-commands) to get more information
 
-
+> Components API Reference coming soon
