@@ -93,7 +93,7 @@ Assign commands is pretty easy, but before you should define one or use one of d
         id      : 'main-toolbar',
         buttons : [
           {
-            id          : 'select',
+            id          : 'smile',
             className   : 'fa fa-smile-o',
             attributes  : { title: 'Smile' },
             command     : 'helloWorld',
@@ -129,4 +129,64 @@ As you see we added a new command `helloWorld` and used its `id` as an identifie
 
 
 Check the [demo](http://grapesjs.com/demo.html) for more complete usage of panels, buttons and built-in commands.
+
+
+## Components
+
+Components are elements inside the canvas, which can be drawn by commands or injected directly by configuration. In simple terms components represent the structure of our HTML document. Let's see how to add them via configuration
+
+```js
+...
+  // Deactivate default local storage in case you've already used GrapesJS
+  storageType: 'none',
+
+  components: {
+    defaults: [
+      {
+        style: { 'width':'300px', 'min-height':'100px', 'margin':'0 auto'},
+      },
+      {
+        style: { 'width':'400px', 'min-height':'100px', 'margin':'0 auto'},
+      },
+      {
+        style: { 'width':'500px', 'min-height':'100px', 'margin':'0 auto'},
+      },
+    ],
+  }
+...
+```
+We added 3 simple components with some basic style. If you refresh probably you'll see the same empty page but are actually there (check with the inspector), you only need to highlight them.
+For this purpose already exists a command, so add it to your panel in this way
+
+```js
+...
+  panels: {
+    defaults  : [
+      {
+        id      : 'main-toolbar',
+        buttons : [
+          {
+            id: 'smile',
+            ...
+          },
+          {
+            id        : 'vis',
+            className : 'fa fa-eye',
+            command   : 'sw-visibility',
+            context   : 'some-random-context', // For grouping context of buttons in the same panel
+            active    : true,
+          },
+        ],
+      }
+    ],
+  },
+...
+```
+Worth to note the use of `context` option (try to click 'smile' command without it) and `active` to enable it on render.
+Now you should be able to see blocks inside canvas.
+
+[[img/blocks3.jpg]]
+
+You could add other commands to enable to iteract with blocks. Check [Built-in commands](./Built-in-commands) to get more information
+
 
