@@ -363,3 +363,4 @@ Now you should be able to style your components
 
 
 > Style Manager API Reference coming soon
+
