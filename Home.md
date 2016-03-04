@@ -187,6 +187,179 @@ Now you should be able to see blocks inside canvas.
 
 [[img/blocks3.jpg]]
 
-You could add other commands to enable to iteract with blocks. Check [Built-in commands](./Built-in-commands) to get more information
+You could add other commands to enable interaction with blocks. Check [Built-in commands](./Built-in-commands) to get more information
 
 > Components API Reference coming soon
+
+
+## Style Manager
+
+Any HTML structure requires, at some point, a proper style, so to meet this need the Style Manager was added as a built-in feature in GrapesJS. Style manager is composed by sectors, which group inside different types of CSS properties. So you can add, for instance, a `Dimension` sector for `width` and `height`, and an other one as `Typography` for `font-size` and `color`. So it's up to you decide how organize sectors.
+Before diving into configurations of Style Manager you should know that it's not added by default so let's see how to enable it
+
+To enable this module we rely on a built-in command `open-sm`, which shows up the Style Manager, that will add it in an other panel as a button
+
+```js
+...
+panels: {
+    defaults  : [
+      {
+        id      : 'main-toolbar',
+        ...
+      },{
+        // If you use this id the default CSS should place this panel in top right corner for you
+        id      : 'views',
+        buttons : [
+          {
+            id        : 'open-style-manager',
+            className : 'fa fa-paint-brush',
+            command   : 'open-sm',
+            active    : true,
+          },
+        ]
+      }
+    ],
+},
+...
+```
+
+After this you should able to see something like in the image below
+
+[[img/enabled-sm.jpg]]
+
+As you can see Style Manager is enabled but before using it you have to select an element in the canvas, for this purpose we can add an other button with a built-in command `select-comp` in this way
+
+```js
+...
+  panels: {
+    defaults  : [
+      {
+        id      : 'main-toolbar',
+        buttons : [
+          {
+            id: 'smile',
+            ...
+          },
+          {
+            id         : 'select',
+            className : 'fa fa-mouse-pointer',
+            command   : 'select-comp',
+          }
+        ],
+      }
+    ],
+  },
+...
+```
+Done with this we can now focus on Style Manager configuration. Let's put few sectors with some property
+
+
+```js
+...
+  styleManager : {
+    sectors: [
+      {
+        name: 'Dimension',
+        properties:[
+          {
+              // Just the name
+              name      : 'Width',
+              // CSS property
+              property  : 'width',
+              // Type of the input, options: integer | radio | select | color | file | composite | stack
+              type      : 'integer',
+              // Units, available only for 'integer' types
+              units     : ['px', '%'],
+              // Default value
+              defaults  : 'auto',
+              // Min value, available only for 'integer' types
+              min       : 0,
+          },{
+              // Here I'm going to be more original
+              name      : 'Minimum height',
+              property  : 'min-height',
+              type      : 'select',
+              defaults  : '100px',
+              // List of options, available only for 'select' and 'radio'  types
+              list    : [{
+                        value   : '100px',
+                        name    : '100',
+                      },{
+                        value   : '200px',
+                        name    : '200',
+                      },{
+                        value   : '300px',
+                        name    : '300',
+                      }],
+          }
+        ]
+      },{
+        name: 'Extra',
+        // Sectors are expanded by default so put this one closed
+        open: false,
+        properties:[
+          {
+            name      : 'Background',
+            property  : 'background-color',
+            type      : 'color',
+            defaults:   'none'
+          },{
+            name    : 'Box shadow',
+            property  : 'box-shadow',
+            type    : 'stack',
+            preview   : true,
+            // List of nested properties, available only for 'stack' and 'composite'  types
+            properties  : [{
+                    name:     'Shadow type',
+                    // Nested properties with stack/composite type don't require proper 'property' name
+                    // as all of them will be merged to parent property, eg. box-shadow: X Y ...;
+                    property:   'shadow-type',
+                    type:     'select',
+                    defaults:   '',
+                    list:   [ { value : '', name : 'Outside', },
+                                { value : 'inset', name : 'Inside', }],
+                  },{
+                    name:     'X position',
+                    property:   'shadow-x',
+                    type:     'integer',
+                    units:    ['px','%'],
+                    defaults :  0,
+                  },{
+                    name:     'Y position',
+                    property:   'shadow-y',
+                    type:     'integer',
+                    units:    ['px','%'],
+                    defaults :  0,
+                  },{
+                    name:     'Blur',
+                    property: 'shadow-blur',
+                    type:     'integer',
+                    units:    ['px'],
+                    defaults :  0,
+                    min:    0,
+                  },{
+                    name:     'Spread',
+                    property:   'shadow-spread',
+                    type:     'integer',
+                    units:    ['px'],
+                    defaults :  0,
+                  },{
+                    name:     'Color',
+                    property:   'shadow-color',
+                    type:     'color',
+                    defaults:   'black',
+                  },],
+          }
+        ]
+      }
+    ]
+  },
+...
+```
+
+Now you should be able to style your components
+
+[[img/style-comp.jpg]]
+
+
+> Style Manager API Reference coming soon
