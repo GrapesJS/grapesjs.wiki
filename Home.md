@@ -50,7 +50,7 @@ In this example we set a panel with 'main-toolbar' as an id and after the render
 
 [[img/new-panel.png]]
 
-> Panels API Reference coming soon
+> Check [Panels API Reference](./API-Reference#panels)
 
 
 Now let's put some button inside
