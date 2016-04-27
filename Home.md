@@ -189,8 +189,7 @@ Now you should be able to see blocks inside canvas.
 
 You could add other commands to enable interaction with blocks. Check [Built-in commands](./Built-in-commands) to get more information
 
-> Components API Reference coming soon
-
+> Check [Components API Reference]
 
 ## Style Manager
 
@@ -367,3 +366,4 @@ Now you should be able to style your components
 
 [Panels API Reference]: <API-Panels>
 [Commands API Reference]: <API-Commands>
+[Components API Reference]: <API-Components>
