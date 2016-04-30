@@ -361,9 +361,10 @@ Now you should be able to style your components
 [[img/style-comp.jpg]]
 
 
-> Style Manager API Reference coming soon
+> Check [Style Manager API Reference]
 
 
 [Panels API Reference]: <API-Panels>
 [Commands API Reference]: <API-Commands>
 [Components API Reference]: <API-Components>
+[Style Manager API Reference]: <API-Style-Manager>
