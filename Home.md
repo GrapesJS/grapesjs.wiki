@@ -2,125 +2,113 @@
 
 This page will introduce you to the main options of GrapesJS and how it works, in the way to be able to create your custom editor.
 
-Pretty minimalistic way to create an instance of GrapesJS could be this:
+The pretty minimalistic way to instance a GrapesJS editor could be like this:
 
 ```html
-<script src="http://code.jquery.com/jquery-2.2.0.min.js"></script>
 <link rel="stylesheet" href="path/to/grapes.min.css">
 <script src="path/to/grapes.min.js"></script>
 
 <div id="gjs"></div>
 
 <script type="text/javascript">
-  var gjs  = new GrapesJS({
+  var editor = grapesjs.init({
       container : '#gjs',
+      height: '100%',
+      components: '<div class="txt-red">Hello world!</div>',
+      style: '.txt-red{color: red}',
   });
-  gjs.render();
 </script>
 ```
+In just few lines, thanks to default configuration, you are already able to see something with which play around.
 
-As you see, is enough an empty `<div>` and an instance of GrapesJS with some basic configuration. Unfortunately you'll be pretty much disappointed with the result, that might appear in something like this:
+[[img/default-gjs.jpg]]
 
-[[img/empty-gjs.png]]
+You'll see components commands on top left position that come handy to create and manage your blocks, below there are options which need you to highlight and export them. When you select components ('mouse pointer' icon), on the right side, you should see pop up Class Manager and Style Manager options which allow to customize the style of your components. There is also a Layer Manager/Navigator ('hamburger' icon) which helps to manage easily the structure.
 
-It's empty and there is nothing to interact with. Before you start to create things you should know that GrapesJS is composed basically by a canvas (where you will 'draw') and panels (which will contain buttons or other stuff)
+Of course all those stuff (panels, buttons, commands, ecc.) are set just as default so you can overwrite them and add more. Before you start to create things you should know that GrapesJS UI is composed basically by a canvas (where you will 'draw') and panels (which will contain buttons and other stuff)
 
 [[img/canvas-panels.jpg]]
 
-The render of above configuration already contains an empty canvas and one panel (created by default, later it will be clear why of this empty panel).
 Let's see how to extend our editor with some basic toolbar panel
+
+In this guide we gonna replace all default panels and pass through basic concepts
 
 ```js
 ...
-  var gjs  = new GrapesJS({
+var editor = grapesjs.init({
+    container : '#gjs',
+    height: '100%',
 
-      container : '#gjs',
-
-      panels    : {
-        defaults: [
-          {
-            id: 'main-toolbar',
-          }
-        ],
-      }
-  });
+    panels: {
+      defaults: [{
+          id: 'commands',
+      }],
+    }
+});
 ...
 ```
-In this example we set a panel with 'main-toolbar' as an id and after the render we'll see nothing more than an empty div added to our panels. With some CSS we could put it more in evidence and we might see something like shown in the image below, with the new panel on the left:
+In this example we set a panel with 'commands' as an id and after the render we'll see nothing more than an empty div added to our panels. The new panel is already styled as the id 'commands' is one of the default but you can use whatever you like and place it wherever you want with CSS. With refresh we might see something like shown in the image below, with the new panel on the left:
 
 [[img/new-panel.png]]
-
-> Check [Panels API Reference]
-
 
 Now let's put some button inside
 
 ```js
 ...
   panels: {
-    defaults  : [
-      {
-        id      : 'main-toolbar',
-        buttons : [
-          {
-            id          : 'smile-btn',
+    defaults  : [{
+        id      : 'commands',
+        buttons : [{
+            id          : 'smile',
             className   : 'fa fa-smile-o',
             attributes  : { title: 'Smile' }
-          }
-        ],
-      }
-    ],
+        }],
+    }],
   }
 ...
 ```
 
-If we refresh the page we might see some changes ('fa fa-smile-o' are from FontAwesome set, so be sure to have placed correctly the font directory)
+On refresh the page might present some changes ('fa fa-smile-o' are from FontAwesome set, so be sure to have placed correctly the font directory)
 
 [[img/new-btn.png]]
 
 Yeah, the button is pretty nice and happy, but useless without any command assigned, if you click on it nothing gonna happen.
 
-> Check [Panels API Reference] for more details about Buttons
+> Check [Panels API Reference] for more details about Panels and Buttons
 
 
-Assign commands is pretty easy, but before you should define one or use one of defaults ([Built-in commands](./Built-in-commands)). So in this case we gonna create a new one.
+Assigning commands is pretty easy, but before you should define one or use one of defaults ([Built-in commands](./Built-in-commands)). So in this case we gonna create a new one.
 
 ```js
 ...
   panels: {
-    defaults  : [
-      {
-        id      : 'main-toolbar',
-        buttons : [
-          {
+    defaults  : [{
+        id      : 'commands',
+        buttons : [{
             id          : 'smile',
             className   : 'fa fa-smile-o',
             attributes  : { title: 'Smile' },
             command     : 'helloWorld',
-          }
-        ],
-      }
-    ],
+        }],
+    }],
   },
   commands: {
-    defaults: [
-      {
+    defaults: [{
         id: 'helloWorld',
 
-        run:  function(serviceManager, senderBtn){
-          // Deactivate button immediately after the call
-          senderBtn.set('active', false);
+        run:  function(editor, senderBtn){
           alert('Hello world!');
+          // Deactivate button
+          senderBtn.set('active', false);
         },
 
-        stop:  function(serviceManager, senderBtn){
+        stop:  function(editor, senderBtn){
         },
-      }
-    ]
+    }]
   }
 ...
 ```
-As you see we added a new command `helloWorld` and used its `id` as an identifier inside `button.command`. In addition to this we've also implemented two required methods, `run` and `stop`, to make button do something.
+As you see we added a new command `helloWorld` and used its `id` as an identifier inside `button.command`. In addition to this we've also implemented two required methods, `run` and `stop`, to make button execute commands.
 
 [[img/btn-clicked.png]]
 
@@ -133,37 +121,26 @@ Check the [demo](http://grapesjs.com/demo.html) for more complete usage of panel
 
 ## Components
 
-Components are elements inside the canvas, which can be drawn by commands or injected directly by configuration. In simple terms components represent the structure of our HTML document. Let's see how to add them via configuration
+Components are elements inside the canvas, which can be drawn by commands or injected directly via configurations. In simple terms components represent the structure of our HTML document. You can init the editor with passing components as an HTML string
 
 ```js
 ...
-  // Deactivate default local storage in case you've already used GrapesJS
-  storageType: 'none',
+  // Disable default local storage in case you've already used GrapesJS
+  storage: {type: 'none'},
 
-  components: {
-    defaults: [
-      {
-        style: { 'width':'300px', 'min-height':'100px', 'margin':'0 auto'},
-      },
-      {
-        style: { 'width':'400px', 'min-height':'100px', 'margin':'0 auto'},
-      },
-      {
-        style: { 'width':'500px', 'min-height':'100px', 'margin':'0 auto'},
-      },
-    ],
-  }
+  components: '<div style="width:300px; min-height:100px; margin: 0 auto"></div>' +
+              '<div style="width:400px; min-height:100px; margin: 0 auto"></div>' +
+              '<div style="width:500px; min-height:100px; margin: 0 auto"></div>',
 ...
 ```
-We added 3 simple components with some basic style. If you refresh probably you'll see the same empty page but are actually there (check with the inspector), you only need to highlight them.
+We added 3 simple components with some basic style. If you refresh probably you'll see the same empty page but are actually there, you only need to highlight them.
 For this purpose already exists a command, so add it to your panel in this way
 
 ```js
 ...
   panels: {
-    defaults  : [
-      {
-        id      : 'main-toolbar',
+    defaults  : [{
+        id      : 'commands',
         buttons : [
           {
             id: 'smile',
@@ -177,12 +154,11 @@ For this purpose already exists a command, so add it to your panel in this way
             active    : true,
           },
         ],
-      }
-    ],
+    }],
   },
 ...
 ```
-Worth to note the use of `context` option (try to click 'smile' command without it) and `active` to enable it on render.
+Worth noting the use of `context` option (try to click 'smile' command without it) and `active` to enable it after the render.
 Now you should be able to see blocks inside canvas.
 
 [[img/blocks3.jpg]]
@@ -190,6 +166,7 @@ Now you should be able to see blocks inside canvas.
 You could add other commands to enable interaction with blocks. Check [Built-in commands](./Built-in-commands) to get more information
 
 > Check [Components API Reference]
+
 
 ## Style Manager
 
@@ -203,7 +180,7 @@ To enable this module we rely on a built-in command `open-sm`, which shows up th
 panels: {
     defaults  : [
       {
-        id      : 'main-toolbar',
+        id      : 'commands',
         ...
       },{
         // If you use this id the default CSS should place this panel in top right corner for you
@@ -233,7 +210,7 @@ As you can see Style Manager is enabled but before using it you have to select a
   panels: {
     defaults  : [
       {
-        id      : 'main-toolbar',
+        id      : 'commands',
         buttons : [
           {
             id: 'smile',
