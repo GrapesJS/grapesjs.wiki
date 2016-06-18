@@ -3,15 +3,16 @@
 -   [getWrapper](#getwrapper)
 -   [getComponents](#getcomponents)
 -   [addComponent](#addcomponent)
+-   [clear](#clear)
 -   [render](#render)
 
 With this module is possible to manage all the HTML structure inside the canvas
 You can init the editor with initial components via configuration
 
 ```js
-var editor = new GrapesJS({
+var editor = grapesjs.init({
   ...
- components: {...} // Check below for the possible properties
+ domComponents: {...} // Check below for the possible properties
   ...
 });
 ```
@@ -19,32 +20,23 @@ var editor = new GrapesJS({
 Before using methods you should get first the module from the editor instance, in this way:
 
 ```js
-var ComponentsService = editor.get('Components');
+var ComponentsService = editor.DomComponents;
 ```
 
 **Parameters**
 
 -   `config` **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)** Configurations
-    -   `config.defaults` **[Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array).&lt;[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)>=** Array of possible components (optional, default `[]`)
+    -   `config.defaults` **([string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)\|[Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array).&lt;[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)>)=** HTML string or an array of possible components (optional, default `[]`)
 
 **Examples**
 
 ```javascript
 ...
-components: {
-  defaults: [
-    {
-      style: { background: 'red'}
-      components:[
-        {style: { background: 'blue'}},
-        {style: { background: 'green'}}
-      ]
-    }
-  ],
+domComponents: {
+  defaults: '<div>Hello world!</div>',
 }
 ...
 ```
-
 
 # addComponent
 
@@ -82,6 +74,13 @@ var comp1 = ComponentsService.addComponent({
 ```
 
 Returns **(Component|[Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array).&lt;Component>)** Component/s added
+
+# clear
+
+Remove all components
+
+Returns **this**
+
 
 # getComponents
 

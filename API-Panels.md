@@ -1,28 +1,27 @@
 # Panels
 
-* [addButton](#addbutton)
-* [addPanel](#addpanel)
-* [getButton](#getbutton)
-* [getPanel](#getpanel)
-* [getPanels](#getpanels)
-* [render](#render)
-
+-   [addPanel](#addpanel)
+-   [addButton](#addbutton)
+-   [getButton](#getbutton)
+-   [getPanel](#getpanel)
+-   [getPanels](#getpanels)
+-   [render](#render)
 
 This module manages panels and buttons inside the editor.
 You can init the editor with all panels and buttons necessary via configuration
 
 ```js
-var editor = new GrapesJS({
-    ...
+var editor = grapesjs.init({
+  ...
  panels: {...} // Check below for the possible properties
-    ...
+  ...
 });
 ```
 
 Before using methods you should get first the module from the editor instance, in this way:
 
 ```js
-var panelService = editor.get('Panels');
+var panelManager = editor.Panels;
 ```
 
 **Parameters**
@@ -35,7 +34,7 @@ var panelService = editor.get('Panels');
 ```javascript
 ...
 panels: {
-    defaults: [{
+  defaults: [{
      id: 'main-toolbar',
      buttons: [{
        id: 'btn-id',
@@ -61,7 +60,7 @@ Add button to the panel
 **Examples**
 
 ```javascript
-var newButton = panelService.addButton('myNewPanel',{
+var newButton = panelManager.addButton('myNewPanel',{
     id: 'myNewButton',
     className: 'someClass',
     command: 'someCommand',
@@ -70,7 +69,7 @@ var newButton = panelService.addButton('myNewPanel',{
 });
 ```
 
-Returns **(Button|null)** Added button. Useful in case of passed button was an Object
+Returns **(Button|null)** Added button. Useful in case passed button was an Object
 
 # addPanel
 
@@ -83,14 +82,14 @@ Add new panel to the collection
 **Examples**
 
 ```javascript
-var newPanel = panelService.addPanel({
- id: 'myNewPanel',
-    visible : true,
-    buttons : [...],
+var newPanel = panelManager.addPanel({
+    id: 'myNewPanel',
+ visible    : true,
+ buttons    : [...],
 });
 ```
 
-Returns **Panel** Added panel. Useful in case of passed argument was an Object
+Returns **Panel** Added panel. Useful in case passed argument was an Object
 
 # getButton
 
@@ -104,7 +103,7 @@ Get button from the panel
 **Examples**
 
 ```javascript
-var button = panelService.getButton('myPanel','myButton');
+var button = panelManager.getButton('myPanel','myButton');
 ```
 
 Returns **(Button|null)**
@@ -120,7 +119,7 @@ Get panel by ID
 **Examples**
 
 ```javascript
-var myPanel = panelService.getPanel('myNewPanel');
+var myPanel = panelManager.getPanel('myNewPanel');
 ```
 
 Returns **(Panel|null)**

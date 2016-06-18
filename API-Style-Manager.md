@@ -8,11 +8,12 @@
 -   [getProperties](#getproperties)
 -   [render](#render)
 
-With Style Manager you basically build categories (called sectors) of CSS properties which could be used to custom components and classes.
+With Style Manager you basically build categories (called sectors) of CSS properties which could
+be used to custom components and classes.
 You can init the editor with all sectors and properties via configuration
 
 ```js
-var editor = new GrapesJS({
+var editor = grapesjs.init({
     ...
  styleManager: {...} // Check below for the possible properties
     ...
@@ -22,7 +23,7 @@ var editor = new GrapesJS({
 Before using methods you should get first the module from the editor instance, in this way:
 
 ```js
-var styleManager = editor.get('StyleManager');
+var styleManager = editor.StyleManager;
 ```
 
 **Parameters**
@@ -180,3 +181,4 @@ Returns **Sectors** Collection of sectors
 Render sectors and properties
 
 Returns **[HTMLElement](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)**
+

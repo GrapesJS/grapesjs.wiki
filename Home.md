@@ -2,7 +2,7 @@
 
 This page will introduce you to the main options of GrapesJS and how it works, in the way to be able to create your custom editor.
 
-The pretty minimalistic way to instance a GrapesJS editor could be like this:
+The pretty minimalistic way to instantiate the editor could be like this:
 
 ```html
 <link rel="stylesheet" href="path/to/grapes.min.css">
@@ -18,13 +18,13 @@ The pretty minimalistic way to instance a GrapesJS editor could be like this:
   });
 </script>
 ```
-In just few lines, thanks to the default configuration, you're already able to see something with which play around.
+In just few lines, with the default configurations, you're already able to see something with which play around.
 
 [[img/default-gjs.jpg]]
 
 You'll see components commands on top left position that come handy to create and manage your blocks, below there are options which need to highlight and export them. When you select components ('mouse pointer' icon), on the right side, you should see pop up Class Manager and Style Manager options which allow to customize the style the components. There is also a Layer Manager/Navigator ('hamburger' icon) which helps to manage easily the structure.
 
-Of course all those stuff (panels, buttons, commands, ecc.) are set just as default so you can overwrite them and add more other. Before you start to create things you should know that GrapesJS UI is composed basically by a canvas (where you will 'draw') and panels (which will contain buttons and other stuff)
+Of course all those stuff (panels, buttons, commands, ecc.) are set just as default so you can overwrite them and add more other. Before you start to create things you should know that GrapesJS UI is composed basically by a canvas (where you will 'draw') and panels (which will contain buttons)
 
 [[img/canvas-panels.jpg]]
 
@@ -250,7 +250,7 @@ Now you should be able to style components
 [[img/style-comp.jpg]]
 
 You can check the list of usable properties inside `buildProps` here: [Built-in properties](./Built-in-properties)
-otherwise is possible to build it on your own, let's see how we'd have done the previous configuration without the `buildProps` helper
+otherwise is possible to build them on your own, let's see how we'd have done the previous configuration without the `buildProps` helper
 
 ```js
 ...
