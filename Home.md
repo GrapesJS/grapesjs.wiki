@@ -13,25 +13,26 @@ The pretty minimalistic way to instance a GrapesJS editor could be like this:
 <script type="text/javascript">
   var editor = grapesjs.init({
       container : '#gjs',
-      height: '100%',
       components: '<div class="txt-red">Hello world!</div>',
       style: '.txt-red{color: red}',
   });
 </script>
 ```
-In just few lines, thanks to default configuration, you are already able to see something with which play around.
+In just few lines, thanks to the default configuration, you're already able to see something with which play around.
 
 [[img/default-gjs.jpg]]
 
-You'll see components commands on top left position that come handy to create and manage your blocks, below there are options which need you to highlight and export them. When you select components ('mouse pointer' icon), on the right side, you should see pop up Class Manager and Style Manager options which allow to customize the style of your components. There is also a Layer Manager/Navigator ('hamburger' icon) which helps to manage easily the structure.
+You'll see components commands on top left position that come handy to create and manage your blocks, below there are options which need to highlight and export them. When you select components ('mouse pointer' icon), on the right side, you should see pop up Class Manager and Style Manager options which allow to customize the style the components. There is also a Layer Manager/Navigator ('hamburger' icon) which helps to manage easily the structure.
 
-Of course all those stuff (panels, buttons, commands, ecc.) are set just as default so you can overwrite them and add more. Before you start to create things you should know that GrapesJS UI is composed basically by a canvas (where you will 'draw') and panels (which will contain buttons and other stuff)
+Of course all those stuff (panels, buttons, commands, ecc.) are set just as default so you can overwrite them and add more other. Before you start to create things you should know that GrapesJS UI is composed basically by a canvas (where you will 'draw') and panels (which will contain buttons and other stuff)
 
 [[img/canvas-panels.jpg]]
 
-Let's see how to extend our editor with some basic toolbar panel
 
-In this guide we gonna replace all default panels and pass through basic concepts
+If you'd like to extend the already instantiated editor you have to check [API Reference]. Check also [how to create plugins](./Creating-plugins) using the same API.
+In this guide we'll focus on how to initialize the editor with all custom UI from scratch.
+
+Let's start the editor with some basic toolbar panel
 
 ```js
 ...
@@ -163,17 +164,16 @@ Now you should be able to see blocks inside canvas.
 
 [[img/blocks3.jpg]]
 
-You could add other commands to enable interaction with blocks. Check [Built-in commands](./Built-in-commands) to get more information
+You could add other commands to enable interactions with blocks. Check [Built-in commands](./Built-in-commands) to get more information
 
 > Check [Components API Reference]
 
 
 ## Style Manager
 
-Any HTML structure requires, at some point, a proper style, so to meet this need the Style Manager was added as a built-in feature in GrapesJS. Style manager is composed by sectors, which group inside different types of CSS properties. So you can add, for instance, a `Dimension` sector for `width` and `height`, and an other one as `Typography` for `font-size` and `color`. So it's up to you decide how organize sectors.
-Before diving into configurations of Style Manager you should know that it's not added by default so let's see how to enable it
+Any HTML structure requires, at some point, a proper style, so to meet this need the Style Manager was added as a built-in feature in GrapesJS. Style manager is composed by sectors, which group inside different types of CSS properties. So you can add, for instance, a `Dimension` sector for `width` and `height`, and another one as `Typography` for `font-size` and `color`. So it's up to you decide how organize sectors.
 
-To enable this module we rely on a built-in command `open-sm`, which shows up the Style Manager, that will add it in an other panel as a button
+To enable this module we rely on a built-in command `open-sm`, which shows up the Style Manager, which we gonna bind to another button in a separate panel
 
 ```js
 ...
@@ -183,164 +183,182 @@ panels: {
         id      : 'commands',
         ...
       },{
-        // If you use this id the default CSS should place this panel in top right corner for you
+        // If you use this id the default CSS will place this panel on top right corner for you
         id      : 'views',
-        buttons : [
-          {
+        buttons : [{
             id        : 'open-style-manager',
             className : 'fa fa-paint-brush',
             command   : 'open-sm',
             active    : true,
-          },
-        ]
+        }]
       }
     ],
 },
 ...
 ```
 
-After this you should able to see something like in the image below
+After this you'll be able to see something like in the image below
 
 [[img/enabled-sm.jpg]]
 
-As you can see Style Manager is enabled but before using it you have to select an element in the canvas, for this purpose we can add an other button with a built-in command `select-comp` in this way
+As you can see Style Manager is enabled but before using it you have to select an element in the canvas, for this purpose we can add another button with a built-in command `select-comp` in this way
 
 ```js
 ...
   panels: {
-    defaults  : [
-      {
+    defaults  : [{
         id      : 'commands',
         buttons : [
           {
             id: 'smile',
             ...
-          },
-          {
+          },{
             id         : 'select',
             className : 'fa fa-mouse-pointer',
             command   : 'select-comp',
           }
         ],
-      }
-    ],
+    }],
   },
 ...
 ```
-Done with this we can now focus on Style Manager configuration. Let's put few sectors with some property
 
+Selecting one of the component will show up the Style Manager with default sectors, properties and an input where you can manage classes. The default class you see (cXX) was generated by extracting style from the component
+
+[[img/default-sm.jpg]]
+
+As we exploring different configurations inside GrapesJS we gonna overwrite all the default sectors to create some custom one
+
+Let's put a few sectors with use of `buildProps` which helps us building common properties
 
 ```js
 ...
   styleManager : {
-    sectors: [
-      {
-        name: 'Dimension',
-        properties:[
-          {
-              // Just the name
-              name      : 'Width',
-              // CSS property
-              property  : 'width',
-              // Type of the input, options: integer | radio | select | color | file | composite | stack
-              type      : 'integer',
-              // Units, available only for 'integer' types
-              units     : ['px', '%'],
-              // Default value
-              defaults  : 'auto',
-              // Min value, available only for 'integer' types
-              min       : 0,
-          },{
-              // Here I'm going to be more original
-              name      : 'Minimum height',
-              property  : 'min-height',
-              type      : 'select',
-              defaults  : '100px',
-              // List of options, available only for 'select' and 'radio'  types
-              list    : [{
-                        value   : '100px',
-                        name    : '100',
-                      },{
-                        value   : '200px',
-                        name    : '200',
-                      },{
-                        value   : '300px',
-                        name    : '300',
-                      }],
-          }
-        ]
-      },{
-        name: 'Extra',
-        // Sectors are expanded by default so put this one closed
-        open: false,
-        properties:[
-          {
-            name      : 'Background',
-            property  : 'background-color',
-            type      : 'color',
-            defaults:   'none'
-          },{
-            name    : 'Box shadow',
-            property  : 'box-shadow',
-            type    : 'stack',
-            preview   : true,
-            // List of nested properties, available only for 'stack' and 'composite'  types
-            properties  : [{
-                    name:     'Shadow type',
-                    // Nested properties with stack/composite type don't require proper 'property' name
-                    // as all of them will be merged to parent property, eg. box-shadow: X Y ...;
-                    property:   'shadow-type',
-                    type:     'select',
-                    defaults:   '',
-                    list:   [ { value : '', name : 'Outside', },
-                                { value : 'inset', name : 'Inside', }],
-                  },{
-                    name:     'X position',
-                    property:   'shadow-x',
-                    type:     'integer',
-                    units:    ['px','%'],
-                    defaults :  0,
-                  },{
-                    name:     'Y position',
-                    property:   'shadow-y',
-                    type:     'integer',
-                    units:    ['px','%'],
-                    defaults :  0,
-                  },{
-                    name:     'Blur',
-                    property: 'shadow-blur',
-                    type:     'integer',
-                    units:    ['px'],
-                    defaults :  0,
-                    min:    0,
-                  },{
-                    name:     'Spread',
-                    property:   'shadow-spread',
-                    type:     'integer',
-                    units:    ['px'],
-                    defaults :  0,
-                  },{
-                    name:     'Color',
-                    property:   'shadow-color',
-                    type:     'color',
-                    defaults:   'black',
-                  },],
-          }
-        ]
-      }
-    ]
-  },
+    sectors: [{
+      name: 'Dimension',
+      buildProps: ['width', 'min-height']
+    },{
+      name: 'Extra',
+      buildProps: ['background-color', 'box-shadow']
+    }]
+  }
 ...
 ```
 
-Now you should be able to style your components
+Now you should be able to style components
 
 [[img/style-comp.jpg]]
 
+You can check the list of usable properties inside `buildProps` here: [Built-in properties](./Built-in-properties)
+otherwise is possible to build it on your own, let's see how we'd have done the previous configuration without the `buildProps` helper
+
+```js
+...
+styleManager : {
+  sectors: [
+    {
+      name: 'Dimension',
+      properties:[
+        {
+            // Just the name
+            name      : 'Width',
+            // CSS property
+            property  : 'width',
+            // Type of the input, options: integer | radio | select | color | file | composite | stack
+            type      : 'integer',
+            // Units, available only for 'integer' types
+            units     : ['px', '%'],
+            // Default value
+            defaults  : 'auto',
+            // Min value, available only for 'integer' types
+            min       : 0,
+        },{
+            // Here I'm going to be more original
+            name      : 'Minimum height',
+            property  : 'min-height',
+            type      : 'select',
+            defaults  : '100px',
+            // List of options, available only for 'select' and 'radio'  types
+            list    : [{
+                      value   : '100px',
+                      name    : '100',
+                    },{
+                      value   : '200px',
+                      name    : '200',
+                    },{
+                      value   : '300px',
+                      name    : '300',
+                    }],
+        }
+      ]
+    },{
+      name: 'Extra',
+      // Sectors are expanded by default so put this one closed
+      open: false,
+      properties:[
+        {
+          name      : 'Background',
+          property  : 'background-color',
+          type      : 'color',
+          defaults:   'none'
+        },{
+          name    : 'Box shadow',
+          property  : 'box-shadow',
+          type    : 'stack',
+          preview   : true,
+          // List of nested properties, available only for 'stack' and 'composite'  types
+          properties  : [{
+                  name:     'Shadow type',
+                  // Nested properties with stack/composite type don't require proper 'property' name
+                  // as all of them will be merged to parent property, eg. box-shadow: X Y ...;
+                  property:   'shadow-type',
+                  type:     'select',
+                  defaults:   '',
+                  list:   [ { value : '', name : 'Outside', },
+                              { value : 'inset', name : 'Inside', }],
+                },{
+                  name:     'X position',
+                  property:   'shadow-x',
+                  type:     'integer',
+                  units:    ['px','%'],
+                  defaults :  0,
+                },{
+                  name:     'Y position',
+                  property:   'shadow-y',
+                  type:     'integer',
+                  units:    ['px','%'],
+                  defaults :  0,
+                },{
+                  name:     'Blur',
+                  property: 'shadow-blur',
+                  type:     'integer',
+                  units:    ['px'],
+                  defaults :  0,
+                  min:    0,
+                },{
+                  name:     'Spread',
+                  property:   'shadow-spread',
+                  type:     'integer',
+                  units:    ['px'],
+                  defaults :  0,
+                },{
+                  name:     'Color',
+                  property:   'shadow-color',
+                  type:     'color',
+                  defaults:   'black',
+                },],
+        }
+      ]
+    }
+  ]
+}
+...
+```
 
 > Check [Style Manager API Reference]
 
 
+[API Reference]: <API-Reference>
 [Panels API Reference]: <API-Panels>
 [Commands API Reference]: <API-Commands>
 [Components API Reference]: <API-Components>
