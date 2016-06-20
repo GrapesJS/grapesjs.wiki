@@ -76,3 +76,4 @@ Here you find the properties that could be used inside Style Manager configurati
 * background-color
 * background
 * background-image
+* cursor
