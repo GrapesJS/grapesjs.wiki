@@ -2,6 +2,20 @@
 
 *Documentation is still in progress and not yet complete*
 
+* [Editor](API-Editor)
+  - [getConfig](API-Editor#getconfig)
+  - [getHtml](API-Editor#gethtml)
+  - [getCss](API-Editor#getcss)
+  - [getComponents](API-Editor#getcomponents)
+  - [setComponents](API-Editor#setcomponents)
+  - [getStyle](API-Editor#getstyle)
+  - [setStyle](API-Editor#setstyle)
+  - [getSelected](API-Editor#getselected)
+  - [runCommand](API-Editor#runcommand)
+  - [stopCommand](API-Editor#stopcommand)
+  - [store](API-Editor#store)
+  - [load](API-Editor#load)
+  - [render](API-Editor#render)
 * [Panels](API-Panels)
   - [addButton](API-Panels#addbutton)
   - [addPanel](API-Panels#addpanel)

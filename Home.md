@@ -52,6 +52,8 @@ In this example we set a panel with 'commands' as an id and after the render we'
 
 [[img/new-panel.png]]
 
+> Check [Editor API Reference] for more details about editor configurations
+
 Now let's put some button inside
 
 ```js
@@ -363,3 +365,4 @@ styleManager : {
 [Commands API Reference]: <API-Commands>
 [Components API Reference]: <API-Components>
 [Style Manager API Reference]: <API-Style-Manager>
+[Editor API Reference]: <API-Editor>
