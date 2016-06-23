@@ -4,6 +4,7 @@
   * [Commands]
   * [Components]
   * [Style Manager]
+  * [Storage Manager]
 
 [Getting Started]: <https://github.com/artf/grapesjs/wiki>
 [API Reference]: <https://github.com/artf/grapesjs/wiki/API-Reference>
@@ -11,6 +12,7 @@
 [Commands]: <https://github.com/artf/grapesjs/wiki/API-Commands>
 [Components]: <https://github.com/artf/grapesjs/wiki/API-Components>
 [Style Manager]: <https://github.com/artf/grapesjs/wiki/API-Style-Manager>
+[Storage Manager]: <https://github.com/artf/grapesjs/wiki/API-Storage-Manager>
 
 
 

@@ -24,7 +24,7 @@ In just few lines, with the default configurations, you're already able to see s
 
 You'll see components commands on top left position that come handy to create and manage your blocks, below there are options which need to highlight and export them. When you select components ('mouse pointer' icon), on the right side, you should see pop up Class Manager and Style Manager options which allow to customize the style the components. There is also a Layer Manager/Navigator ('hamburger' icon) which helps to manage easily the structure.
 
-Of course all those stuff (panels, buttons, commands, ecc.) are set just as default so you can overwrite them and add more other. Before you start to create things you should know that GrapesJS UI is composed basically by a canvas (where you will 'draw') and panels (which will contain buttons)
+Of course all those stuff (panels, buttons, commands, etc.) are set just as default so you can overwrite them and add more other. Before you start to create things you should know that GrapesJS UI is composed basically by a canvas (where you will 'draw') and panels (which will contain buttons)
 
 [[img/canvas-panels.jpg]]
 
