@@ -357,7 +357,95 @@ styleManager : {
 ...
 ```
 
+As you can see using `buildProps` actually will save you a lot of work. You could also mix this techniques to obtain custom properties in less time. For example, let's see how can we setup the same width but with a different value of `min`:
+
+```js
+...
+  styleManager : {
+    sectors: [{
+      name: 'Dimension',
+      buildProps: ['width', 'min-height'],
+      properties:[{
+        property: 'width', // Use 'property' as id
+        min: 30
+      }]
+    },
+    ...
+  }
+...
+
 > Check [Style Manager API Reference]
+
+
+## Store/load data
+
+In this last part we're gonna see how to store and load template data inside GrapesJS. You may already noticed that even if you refresh the page after changes on canvas your data are not lost and this because GrapesJS comes with some built-in storage implementation.
+The default one is the localStorage which is pretty simple and all the data are stored locally on your computer. Let's see the options available for this storage
+
+```js
+...
+var editor = grapesjs.init({
+    container : '#gjs',
+    ...
+    // Default configuration
+    storage: {
+      id: 'gjs-',             // Prefix identifier that will be used inside storing and loading
+      type: 'local',          // Type of the storage
+      autosave: true,         // Store data automatically
+      autoload: true,         // Autoload stored data on init
+      stepsBeforeSave: 1,     // If autosave enabled, indicates how many changes are necessary before store method is triggered
+      storeComponents: false, // Enable/Disable storing of components in JSON format
+      storeStyles: false,     // Enable/Disable storing of rules/style in JSON format
+      storeHtml: true,        // Enable/Disable storing of components as HTML string
+      storeCss: true,         // Enable/Disable storing of rules/style as CSS string
+    }
+});
+...
+```
+
+Worth noting the defaut `id` parameter which adds a prefix for all keys to store. If you check the localStorage inside your DOM panel you'll see something like `{ 'gjs-components': '<div>....' ...}` in this way it prevents the risk of collisions, quite common with localStorage use in large applications.
+
+Storing data locally it's easy and fast but useless in some common cases. In the next example we'll see how to setup a remote storage, which is not far from the previous one
+
+```js
+...
+var editor = grapesjs.init({
+    container : '#gjs',
+    ...
+    storage: {
+      type: 'remote',
+      stepsBeforeSave: 10,
+      urlStore: 'http://store/endpoint',
+      urlLoad: 'http://load/endpoint',
+      params: {},   // For custom values on requests
+    }
+});
+...
+```
+
+As you can see we've left some default option unchanged, increased changes necessary for autosave triggering and passed remote endpoints.
+
+If you prefer you could also disable autosaving and do it by yourself using some custom command in this way:
+
+```js
+...
+  storage: {
+    type: 'remote',
+    autosave: false,
+  },
+  ...
+  commands: {
+    defaults: [{
+        id: 'storeData',
+        run:  function(editor, senderBtn){
+          editor.store();
+        },
+    }]
+  }
+...
+```
+
+> Check [Storage Manager API Reference]
 
 
 [API Reference]: <API-Reference>
@@ -366,3 +454,4 @@ styleManager : {
 [Components API Reference]: <API-Components>
 [Style Manager API Reference]: <API-Style-Manager>
 [Editor API Reference]: <API-Editor>
+[Storage Manager API Reference]: <API-Storage-Manager>
