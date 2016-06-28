@@ -373,6 +373,7 @@ As you can see using `buildProps` actually will save you a lot of work. You coul
     ...
   }
 ...
+```
 
 > Check [Style Manager API Reference]
 
