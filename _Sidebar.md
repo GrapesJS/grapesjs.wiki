@@ -6,6 +6,8 @@
   * [Components]
   * [Style Manager]
   * [Storage Manager]
+  * [Device Manager]
+  * [Block Manager]
 
 [Getting Started]: <https://github.com/artf/grapesjs/wiki>
 [API Reference]: <https://github.com/artf/grapesjs/wiki/API-Reference>
@@ -14,5 +16,7 @@
 [Components]: <https://github.com/artf/grapesjs/wiki/API-Components>
 [Style Manager]: <https://github.com/artf/grapesjs/wiki/API-Style-Manager>
 [Storage Manager]: <https://github.com/artf/grapesjs/wiki/API-Storage-Manager>
+[Device Manager]: <https://github.com/artf/grapesjs/wiki/API-Device-Manager>
+[Block Manager]: <https://github.com/artf/grapesjs/wiki/API-Block-Manager>
 [Editor]: <https://github.com/artf/grapesjs/wiki/API-Editor>
 

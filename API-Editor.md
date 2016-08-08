@@ -8,10 +8,15 @@
 -   [getStyle](#getstyle)
 -   [setStyle](#setstyle)
 -   [getSelected](#getselected)
+-   [setDevice](#setdevice)
+-   [getDevice](#getdevice)
 -   [runCommand](#runcommand)
 -   [stopCommand](#stopcommand)
 -   [store](#store)
 -   [load](#load)
+-   [getContainer](#getcontainer)
+-   [on](#on)
+-   [trigger](#trigger)
 -   [render](#render)
 
 Editor class contains the top level API which you'll probably use to custom the editor or extend it with plugins.
@@ -31,6 +36,7 @@ var editor = grapesjs.init({...});
     -   `config.copyPaste` **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)=** Enable/Disable the possibility to copy(ctrl + c) & paste(ctrl + v) components (optional, default `true`)
     -   `config.undoManager` **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)=** Enable/Disable undo manager (optional, default `true`)
     -   `config.autorender` **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)=** If true renders editor on init (optional, default `true`)
+    -   `config.noticeOnUnload` **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)=** Enable/Disable alert message before unload the page (optional, default `true`)
     -   `config.height` **[string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)=** Height for the editor container (optional, default `'900px'`)
     -   `config.width` **[string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)=** Width for the editor container (optional, default `'100%'`)
     -   `config.storage` **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)=** Storage manager configuration, see the relative documentation (optional, default `{}`)
@@ -38,6 +44,10 @@ var editor = grapesjs.init({...});
     -   `config.commands` **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)=** Commands configuration, see the relative documentation (optional, default `{}`)
     -   `config.domComponents` **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)=** Components configuration, see the relative documentation (optional, default `{}`)
     -   `config.panels` **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)=** Panels configuration, see the relative documentation (optional, default `{}`)
+    -   `config.showDevices` **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)=** If true render a select of available devices inside style manager panel (optional, default `true`)
+    -   `config.defaultCommand` **[string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)=** Command to execute when no other command is running (optional, default `'select-comp'`)
+    -   `config.plugins` **[Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)=** Array of plugins to execute on start (optional, default `[]`)
+    -   `config.pluginsOpts` **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)=** Custom options for plugins (optional, default `{}`)
 
 **Examples**
 
@@ -61,11 +71,37 @@ Returns configuration object
 
 Returns **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)**
 
+# getContainer
+
+Returns container element. The one which was indicated as 'container' on init method
+
+Returns **[HTMLElement](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)**
+
 # getCss
 
 Returns CSS built inside canvas
 
 Returns **[string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** CSS string
+
+# getDevice
+
+Return the actual active device
+
+**Examples**
+
+```javascript
+var device = editor.getDevice();
+console.log(device);
+// 'Tablet'
+```
+
+Returns **[string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** Device name
+
+# getDeviceModel
+
+Returns device model by name
+
+Returns **(Device|null)**
 
 # getHtml
 
@@ -91,6 +127,16 @@ Load data from the current storage
 
 Returns **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)** Stored data
 
+# on
+
+Attach event
+
+**Parameters**
+
+-   `event` **[string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** Event name
+-   `callback` **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** Callback function
+
+Returns **this**
 
 # render
 
@@ -131,6 +177,19 @@ editor.setComponents({
   classes:['cls'],
   content: 'New component'
 });
+```
+
+Returns **this**
+
+# setDevice
+
+Set device to the editor. If the device exists it will
+change the canvas to the proper width
+
+**Examples**
+
+```javascript
+editor.setDevice('Tablet');
 ```
 
 Returns **this**
@@ -177,3 +236,12 @@ Store data to the current storage
 
 Returns **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)** Stored data
 
+# trigger
+
+Trigger event
+
+**Parameters**
+
+-   `event` **[string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** Event to trigger
+
+Returns **this**

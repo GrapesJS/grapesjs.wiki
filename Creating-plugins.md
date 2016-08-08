@@ -1,5 +1,3 @@
-# Creating plugins
-
 Creating plugins in GrapesJS is pretty straightforward and here you'll get how to achieve it.
 
 Generally, you would make plugins in separated files to keep thing cleaner, so you'll probably get a similar structure:
@@ -14,7 +12,7 @@ The order is important as before loading your plugin, GrapesJS have to be loaded
 So, in your `grapesjs-plugin.js` file:
 
 ```js
-grapesjs.plugins.add('my-plugin-name', function(editor){
+grapesjs.plugins.add('my-plugin-name', function(editor, options){
   /*
   * Here you should rely on GrapesJS APIs, so check 'API Reference' for more info
   * For example, you could do something like this to add some new command:
@@ -42,4 +40,31 @@ Here is a complete generic example:
       plugins: ['my-plugin-name']
   });
 </script>
+```
+
+# Plugins with options
+
+It's also possible to pass custom parameters to the plugins in the way to make them more flexible.
+
+```html
+<script type="text/javascript">
+  var editor = grapesjs.init({
+      container : '#gjs',
+      plugins: ['my-plugin-name'],
+      pluginsOpts: {
+        'my-plugin-name': {
+          customField: 'customValue'
+        }
+      }
+  });
+</script>
+```
+
+Inside you plugin you'll get those options via `options` argument
+
+```js
+grapesjs.plugins.add('my-plugin-name', function(editor, options){
+  console.log(options);
+  //{ customField: 'customValue' }
+})
 ```
