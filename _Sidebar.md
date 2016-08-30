@@ -9,6 +9,7 @@
   * [Device Manager]
   * [Block Manager]
   * [Asset Manager]
+  * [Selector Manager]
 
 [Getting Started]: <https://github.com/artf/grapesjs/wiki>
 [API Reference]: <https://github.com/artf/grapesjs/wiki/API-Reference>
@@ -21,4 +22,5 @@
 [Block Manager]: <https://github.com/artf/grapesjs/wiki/API-Block-Manager>
 [Editor]: <https://github.com/artf/grapesjs/wiki/API-Editor>
 [Asset Manager]: <https://github.com/artf/grapesjs/wiki/API-Asset-Manager>
+[Selector Manager]: <https://github.com/artf/grapesjs/wiki/API-Selector-Manager>
 
