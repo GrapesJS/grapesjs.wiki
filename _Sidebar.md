@@ -10,6 +10,8 @@
   * [Block Manager]
   * [Asset Manager]
   * [Selector Manager]
+  * [Css Composer]
+  * [Modal]
 
 [Getting Started]: <https://github.com/artf/grapesjs/wiki>
 [API Reference]: <https://github.com/artf/grapesjs/wiki/API-Reference>
@@ -23,4 +25,6 @@
 [Editor]: <https://github.com/artf/grapesjs/wiki/API-Editor>
 [Asset Manager]: <https://github.com/artf/grapesjs/wiki/API-Asset-Manager>
 [Selector Manager]: <https://github.com/artf/grapesjs/wiki/API-Selector-Manager>
+[Css Composer]: <https://github.com/artf/grapesjs/wiki/API-Css-Composer>
+[Modal]: <https://github.com/artf/grapesjs/wiki/API-Modal>
 
