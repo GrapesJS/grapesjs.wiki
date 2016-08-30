@@ -32,7 +32,7 @@ var storageManager = editor.StorageManager;
 
 ```javascript
 ...
-storage: {
+storageManager: {
   autosave: false,
   type: 'remote',
 }

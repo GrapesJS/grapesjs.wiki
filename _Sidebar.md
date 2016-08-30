@@ -8,6 +8,7 @@
   * [Storage Manager]
   * [Device Manager]
   * [Block Manager]
+  * [Asset Manager]
 
 [Getting Started]: <https://github.com/artf/grapesjs/wiki>
 [API Reference]: <https://github.com/artf/grapesjs/wiki/API-Reference>
@@ -19,4 +20,5 @@
 [Device Manager]: <https://github.com/artf/grapesjs/wiki/API-Device-Manager>
 [Block Manager]: <https://github.com/artf/grapesjs/wiki/API-Block-Manager>
 [Editor]: <https://github.com/artf/grapesjs/wiki/API-Editor>
+[Asset Manager]: <https://github.com/artf/grapesjs/wiki/API-Asset-Manager>
 

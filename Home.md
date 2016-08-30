@@ -129,7 +129,7 @@ Components are elements inside the canvas, which can be drawn by commands or inj
 ```js
 ...
   // Disable default local storage in case you've already used GrapesJS
-  storage: {type: 'none'},
+  storageManager: {type: 'none'},
 
   components: '<div style="width:300px; min-height:100px; margin: 0 auto"></div>' +
               '<div style="width:400px; min-height:100px; margin: 0 auto"></div>' +
@@ -389,7 +389,7 @@ var editor = grapesjs.init({
     container : '#gjs',
     ...
     // Default configuration
-    storage: {
+    storageManager: {
       id: 'gjs-',             // Prefix identifier that will be used inside storing and loading
       type: 'local',          // Type of the storage
       autosave: true,         // Store data automatically
@@ -413,7 +413,7 @@ Storing data locally it's easy and fast but useless in some common cases. In the
 var editor = grapesjs.init({
     container : '#gjs',
     ...
-    storage: {
+    storageManager: {
       type: 'remote',
       stepsBeforeSave: 10,
       urlStore: 'http://store/endpoint',
@@ -430,7 +430,7 @@ If you prefer you could also disable autosaving and do it by yourself using some
 
 ```js
 ...
-  storage: {
+  storageManager: {
     type: 'remote',
     autosave: false,
   },
