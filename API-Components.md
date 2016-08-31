@@ -1,47 +1,47 @@
-# Components
+# DomComponents
 
 -   [getWrapper](#getwrapper)
 -   [getComponents](#getcomponents)
 -   [addComponent](#addcomponent)
 -   [clear](#clear)
+-   [load](#load)
+-   [store](#store)
 -   [render](#render)
 
-With this module is possible to manage all the HTML structure inside the canvas
-You can init the editor with initial components via configuration
-
-```js
-var editor = grapesjs.init({
-  ...
- domComponents: {...} // Check below for the possible properties
-  ...
-});
-```
-
+With this module is possible to manage components inside the canvas.
 Before using methods you should get first the module from the editor instance, in this way:
 
 ```js
-var ComponentsService = editor.DomComponents;
+var domComponents = editor.DomComponents;
 ```
 
 **Parameters**
 
 -   `config` **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)** Configurations
-    -   `config.defaults` **([string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)\|[Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array).&lt;[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)>)=** HTML string or an array of possible components (optional, default `[]`)
+    -   `config.components` **([string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)\|[Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array).&lt;[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)>)=** HTML string or an array of possible components (optional, default `[]`)
 
 **Examples**
 
 ```javascript
 ...
 domComponents: {
-  defaults: '<div>Hello world!</div>',
+    components: '<div>Hello world!</div>',
+}
+// Or
+domComponents: {
+   components: [
+     { tagName: 'span', style: {color: 'red'}, content: 'Hello'},
+     { style: {width: '100px', content: 'world!'}}
+   ],
 }
 ...
 ```
 
+
 # addComponent
 
 Add new components to the wrapper's children. It's the same
-as 'ComponentsService.getComponents().add(...)'
+as 'domComponents.getComponents().add(...)'
 
 **Parameters**
 
@@ -49,7 +49,7 @@ as 'ComponentsService.getComponents().add(...)'
     -   `component.tagName` **[string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)=** Tag name (optional, default `'div'`)
     -   `component.type` **[string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)=** Type of the component. Available: ''(default), 'text', 'image' (optional, default `''`)
     -   `component.removable` **[boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)=** If component is removable (optional, default `true`)
-    -   `component.movable` **[boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)=** If is possible to move the component around the structure (optional, default `true`)
+    -   `component.draggable` **[boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)=** If is possible to move the component around the structure (optional, default `true`)
     -   `component.droppable` **[boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)=** If is possible to drop inside other components (optional, default `true`)
     -   `component.badgable` **[boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)=** If the badge is visible when the component is selected (optional, default `true`)
     -   `component.stylable` **[boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)=** If is possible to style component (optional, default `true`)
@@ -62,10 +62,10 @@ as 'ComponentsService.getComponents().add(...)'
 
 ```javascript
 // Example of a new component with some extra property
-var comp1 = ComponentsService.addComponent({
+var comp1 = domComponents.addComponent({
   tagName: 'div',
   removable: true, // Can't remove it
-  movable: true, // Can't move it
+  draggable: true, // Can't move it
   copyable: true, // Disable copy/past
   content: 'Content text', // Text inside component
   style: { color: 'red'},
@@ -92,7 +92,7 @@ components inside and you can nest them as more as you wish.
 
 ```javascript
 // Let's add some component
-var wrapperChildren = ComponentsService.getComponents();
+var wrapperChildren = domComponents.getComponents();
 var comp1 = wrapperChildren.add({
   style: { 'background-color': 'red'}
 });
@@ -124,12 +124,24 @@ The wrapper doesn't differ from the original Component Model
 
 ```javascript
 // Change background of the wrapper and set some attribute
-var wrapper = ComponentsService.getWrapper();
+var wrapper = domComponents.getWrapper();
 wrapper.set('style', {'background-color': 'red'});
 wrapper.set('attributes', {'title': 'Hello!'});
 ```
 
 Returns **Component** Root Component
+
+# load
+
+Load components from the passed object, if the object is empty will try to fetch them
+autonomously from the selected storage
+The fetched data will be added to the collection
+
+**Parameters**
+
+-   `data` **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)** Object of data to load
+
+Returns **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)** Loaded data
 
 # render
 
@@ -139,3 +151,21 @@ the all new components will be added automatically and property changes are all
 updated immediately
 
 Returns **[HTMLElement](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)**
+
+# store
+
+Store components on the selected storage
+
+**Parameters**
+
+-   `noStore` **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** If true, won't store
+
+Returns **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)** Data to store
+
+# toggleEvents
+
+Enable/Disable events
+
+**Parameters**
+
+-   `enable` **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)**

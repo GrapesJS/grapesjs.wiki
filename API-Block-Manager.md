@@ -22,8 +22,8 @@ var blockManager = editor.BlockManager;
 
 ```javascript
 ...
-blockManager: {
-   blocks: [
+{
+    blocks: [
      {id:'h1-block' label: 'Heading', content:'<h1>...</h1>'},
      ...
    ],
@@ -56,6 +56,7 @@ blockManager.add('h1-block', {
 ```
 
 Returns **Block** Added block
+
 
 # get
 
