@@ -1,4 +1,8 @@
+<p align="center"><img src="https://raw.githubusercontent.com/artf/grapesjs/gh-pages/img/grapesjs-logo.png" alt="GrapesJS" align="center"/></p>
+
 * [Getting Started]
+* [Blocks]
+* [Creating plugins]
 * [API Reference]
   * [Editor]
   * [Panels]
@@ -14,6 +18,8 @@
   * [Modal]
 
 [Getting Started]: <https://github.com/artf/grapesjs/wiki>
+[Blocks]: <https://github.com/artf/grapesjs/wiki/Blocks>
+[Creating plugins]: <https://github.com/artf/grapesjs/wiki/Creating-plugins>
 [API Reference]: <https://github.com/artf/grapesjs/wiki/API-Reference>
 [Panels]: <https://github.com/artf/grapesjs/wiki/API-Panels>
 [Commands]: <https://github.com/artf/grapesjs/wiki/API-Commands>
@@ -27,4 +33,3 @@
 [Selector Manager]: <https://github.com/artf/grapesjs/wiki/API-Selector-Manager>
 [Css Composer]: <https://github.com/artf/grapesjs/wiki/API-Css-Composer>
 [Modal]: <https://github.com/artf/grapesjs/wiki/API-Modal>
-

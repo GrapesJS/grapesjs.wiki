@@ -44,7 +44,7 @@ Here is a complete generic example:
 
 # Plugins with options
 
-It's also possible to pass custom parameters to the plugins in the way to make them more flexible.
+It also possible to pass custom parameters to the plugins in the way to make them more flexible.
 
 ```html
 <script type="text/javascript">
