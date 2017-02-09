@@ -13,7 +13,7 @@ var blockManager = editor.BlockManager;
 // 'my-first-block' is the ID of the block
 blockManager.add('my-first-block', {
   label: 'Simple block',
-  content: '<div class="my-block">This a simple block</div>',
+  content: '<div class="my-block">This is a simple block</div>',
 });
 ```
 

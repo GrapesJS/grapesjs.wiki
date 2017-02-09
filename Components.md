@@ -1,13 +1,13 @@
 ## Built-in components
 
-* text,
-* image,
-* video,
-* link,
-* map,
+* text
+* image
+* video
+* link
+* map
 * table
-* row (for the table)
-* cell (for the table)
+* row (for tables)
+* cell (for tables)
 
 
 Coming soon...
