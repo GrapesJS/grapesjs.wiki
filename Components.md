@@ -1,6 +1,3 @@
-# Components
-
-
 ## Built-in components
 
 * text,
