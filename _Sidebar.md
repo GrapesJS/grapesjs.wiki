@@ -8,7 +8,7 @@
   * [Editor]
   * [Panels]
   * [Commands]
-  * [Components]
+  * [DomComponents]
   * [Style Manager]
   * [Storage Manager]
   * [Device Manager]
@@ -25,7 +25,7 @@
 [API Reference]: <https://github.com/artf/grapesjs/wiki/API-Reference>
 [Panels]: <https://github.com/artf/grapesjs/wiki/API-Panels>
 [Commands]: <https://github.com/artf/grapesjs/wiki/API-Commands>
-[Components]: <https://github.com/artf/grapesjs/wiki/API-Components>
+[DomComponents]: <https://github.com/artf/grapesjs/wiki/API-Components>
 [Style Manager]: <https://github.com/artf/grapesjs/wiki/API-Style-Manager>
 [Storage Manager]: <https://github.com/artf/grapesjs/wiki/API-Storage-Manager>
 [Device Manager]: <https://github.com/artf/grapesjs/wiki/API-Device-Manager>
