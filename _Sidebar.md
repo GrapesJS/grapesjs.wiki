@@ -4,6 +4,8 @@
 * [Blocks]
 * [Components]
 * [Creating plugins]
+* How to
+  * [Replace Rich Text Editor]
 * [API Reference]
   * [Editor]
   * [Panels]
@@ -35,3 +37,4 @@
 [Selector Manager]: <https://github.com/artf/grapesjs/wiki/API-Selector-Manager>
 [Css Composer]: <https://github.com/artf/grapesjs/wiki/API-Css-Composer>
 [Modal]: <https://github.com/artf/grapesjs/wiki/API-Modal>
+[Replace Rich Text Editor]: <Replace-Rich-Text-Editor>
