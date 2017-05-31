@@ -10,6 +10,7 @@ The Component is the base element for the template composition and, usually, ele
   * [Component recognition](#component-recognition)
   * [Define new Component](#define-new-component)
   * [Update Component type](#update-component-type)
+* [Hints](#hints)
 
 
 
@@ -223,3 +224,44 @@ comps.addType('map', {
   view: originalMap.view
 });
 ```
+
+
+
+## Hints
+
+```html
+<div id="gjs">
+ ...
+ <cutom-element></cutom-element>
+ ...
+</div>
+
+<script>
+ var editor = grapesjs.init({
+      container : '#gjs',
+      fromElement: true,
+  });
+
+  editor.DomComponents.addType('cutom-element-type', {...});
+</script>
+```
+
+In the example above the editor will not get the new type from the HTML because the content is already parsed and appended, so it'll get it only with new components (eg. from Blocks)
+
+Solution 1: turn off `autorender`
+
+```html
+<script>
+ var editor = grapesjs.init({
+      autorender: 0,
+      container : '#gjs',
+      fromElement: true,
+  });
+
+  editor.DomComponents.addType('cutom-element-type', {...});
+
+  // after all new types
+  editor.render();
+</script>
+```
+Solution 2: put all the stuff inside a plugin ([Creating plugins](https://github.com/artf/grapesjs/wiki/Creating-plugins))
