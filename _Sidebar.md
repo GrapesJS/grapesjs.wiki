@@ -3,6 +3,7 @@
 * [Getting Started]
 * [Blocks]
 * [Components]
+* [Traits]
 * [Creating plugins]
 * How to
   * [Replace Rich Text Editor]
@@ -23,6 +24,7 @@
 [Getting Started]: <https://github.com/artf/grapesjs/wiki>
 [Blocks]: <https://github.com/artf/grapesjs/wiki/Blocks>
 [Components]: <https://github.com/artf/grapesjs/wiki/Components>
+[Traits]: <https://github.com/artf/grapesjs/wiki/Traits>
 [Creating plugins]: <https://github.com/artf/grapesjs/wiki/Creating-plugins>
 [API Reference]: <https://github.com/artf/grapesjs/wiki/API-Reference>
 [Panels]: <https://github.com/artf/grapesjs/wiki/API-Panels>
