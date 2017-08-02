@@ -3,6 +3,7 @@
 * [Getting Started]
 * [Blocks]
 * [Components]
+* [Components & JS]
 * [Traits]
 * [Creating plugins]
 * How to
@@ -24,6 +25,7 @@
 [Getting Started]: <https://github.com/artf/grapesjs/wiki>
 [Blocks]: <https://github.com/artf/grapesjs/wiki/Blocks>
 [Components]: <https://github.com/artf/grapesjs/wiki/Components>
+[Components & JS]: <Components-&-JS>
 [Traits]: <https://github.com/artf/grapesjs/wiki/Traits>
 [Creating plugins]: <https://github.com/artf/grapesjs/wiki/Creating-plugins>
 [API Reference]: <https://github.com/artf/grapesjs/wiki/API-Reference>

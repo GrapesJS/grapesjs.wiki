@@ -10,7 +10,7 @@ The Component is the base element for the template composition and, usually, ele
   * [Component recognition](#component-recognition)
   * [Define new Component](#define-new-component)
   * [Update Component type](#update-component-type)
-* [Components & JS](#components-js)
+* [Components & JS](#components--js)
 * [Hints](#hints)
 
 
