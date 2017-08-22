@@ -12,7 +12,7 @@ The order is important as before loading your plugin, GrapesJS have to be loaded
 So, in your `grapesjs-plugin.js` file:
 
 ```js
-grapesjs.plugins.add('my-plugin-name', function(editor, options){
+export default grapesjs.plugins.add('my-plugin-name', (editor, options) => {
   /*
   * Here you should rely on GrapesJS APIs, so check 'API Reference' for more info
   * For example, you could do something like this to add some new command:
@@ -42,6 +42,10 @@ Here is a complete generic example:
 </script>
 ```
 
+
+
+
+
 # Plugins with options
 
 It's also possible to pass custom parameters to plugins in the way to make them more flexible.
@@ -63,8 +67,16 @@ It's also possible to pass custom parameters to plugins in the way to make them 
 Inside you plugin you'll get those options via `options` argument
 
 ```js
-grapesjs.plugins.add('my-plugin-name', function(editor, options){
+export default grapesjs.plugins.add('my-plugin-name', (editor, options) => {
   console.log(options);
   //{ customField: 'customValue' }
 })
 ```
+
+
+
+
+
+# Boilerplate
+
+If you want to start with a production-ready boilerplate, you might want to try  [grapesjs-plugin-boilerplate](https://github.com/artf/grapesjs-plugin-boilerplate) which you can clone and start developing a plugin immediately. For more informations check the repository
