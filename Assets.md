@@ -12,7 +12,7 @@ In this section, you will see how to setup and take the full advantage of built-
 * [Initialization](#initialization)
 * [Customization](#customization)
   * [Define new Asset type](#define-new-asset-type)
-  * [Extend Asset Types](#extend-asset-type)
+  * [Extend Asset Types](#extend-asset-types)
 * [Uploading assets](#uploading-assets)
   * [Listeners](#listeners)
   * [Response](#response)
