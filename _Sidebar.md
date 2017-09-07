@@ -4,11 +4,12 @@
 * [Blocks]
 * [Components]
 * [Components & JS]
+* [Assets]
 * [Traits]
 * [Creating plugins]
 * How to
   * [Replace Rich Text Editor]
-* [API Reference]
+* API Reference
   * [Editor]
   * [Panels]
   * [Commands]
@@ -23,22 +24,22 @@
   * [Modal]
 
 [Getting Started]: <https://github.com/artf/grapesjs/wiki>
-[Blocks]: <https://github.com/artf/grapesjs/wiki/Blocks>
-[Components]: <https://github.com/artf/grapesjs/wiki/Components>
+[Blocks]: <Blocks>
+[Assets]: <Assets>
+[Components]: <Components>
 [Components & JS]: <Components-&-JS>
-[Traits]: <https://github.com/artf/grapesjs/wiki/Traits>
-[Creating plugins]: <https://github.com/artf/grapesjs/wiki/Creating-plugins>
-[API Reference]: <https://github.com/artf/grapesjs/wiki/API-Reference>
-[Panels]: <https://github.com/artf/grapesjs/wiki/API-Panels>
-[Commands]: <https://github.com/artf/grapesjs/wiki/API-Commands>
-[DomComponents]: <https://github.com/artf/grapesjs/wiki/API-Components>
-[Style Manager]: <https://github.com/artf/grapesjs/wiki/API-Style-Manager>
-[Storage Manager]: <https://github.com/artf/grapesjs/wiki/API-Storage-Manager>
-[Device Manager]: <https://github.com/artf/grapesjs/wiki/API-Device-Manager>
-[Block Manager]: <https://github.com/artf/grapesjs/wiki/API-Block-Manager>
-[Editor]: <https://github.com/artf/grapesjs/wiki/API-Editor>
-[Asset Manager]: <https://github.com/artf/grapesjs/wiki/API-Asset-Manager>
-[Selector Manager]: <https://github.com/artf/grapesjs/wiki/API-Selector-Manager>
-[Css Composer]: <https://github.com/artf/grapesjs/wiki/API-Css-Composer>
-[Modal]: <https://github.com/artf/grapesjs/wiki/API-Modal>
+[Traits]: <Traits>
+[Creating plugins]: <Creating-plugins>
+[Panels]: <API-Panels>
+[Commands]: <API-Commands>
+[DomComponents]: <API-Components>
+[Style Manager]: <API-Style-Manager>
+[Storage Manager]: <API-Storage-Manager>
+[Device Manager]: <API-Device-Manager>
+[Block Manager]: <API-Block-Manager>
+[Editor]: <API-Editor>
+[Asset Manager]: <API-Asset-Manager>
+[Selector Manager]: <API-Selector-Manager>
+[Css Composer]: <API-Css-Composer>
+[Modal]: <API-Modal>
 [Replace Rich Text Editor]: <Replace-Rich-Text-Editor>
