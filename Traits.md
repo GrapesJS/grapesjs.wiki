@@ -129,10 +129,12 @@ editor.TraitManager.addType('content', {
   * @return {HTMLElement}
   */
   getInputEl: function() {
-    var selectedModel = this.target;
-    var input = document.createElement('textarea');
-    input.value = selectedModel.get('content');
-    return input;
+    if (!this.inputEl) {
+      var input = document.createElement('textarea');
+      input.value = this.target.get('content');
+      this.inputEl = input;
+    }
+    return this.inputEl;
   },
 
   /**
