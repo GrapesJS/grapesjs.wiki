@@ -22,6 +22,7 @@
   * [Selector Manager]
   * [Css Composer]
   * [Modal]
+  * [Rich Text Editor]
 
 [Getting Started]: <https://github.com/artf/grapesjs/wiki>
 [Blocks]: <Blocks>
@@ -43,3 +44,4 @@
 [Css Composer]: <API-Css-Composer>
 [Modal]: <API-Modal>
 [Replace Rich Text Editor]: <Replace-Rich-Text-Editor>
+[Rich Text Editor]: <API-Rich-Text-Editor>
