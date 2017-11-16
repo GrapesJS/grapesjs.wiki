@@ -12,6 +12,7 @@
 * API Reference
   * [Editor]
   * [Panels]
+  * [Keymaps]
   * [Commands]
   * [DomComponents]
   * [Style Manager]
@@ -32,6 +33,7 @@
 [Traits]: <Traits>
 [Creating plugins]: <Creating-plugins>
 [Panels]: <API-Panels>
+[Keymaps]: <API-Keymaps>
 [Commands]: <API-Commands>
 [DomComponents]: <API-Components>
 [Style Manager]: <API-Style-Manager>
