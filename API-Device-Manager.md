@@ -1,8 +1,9 @@
-# DeviceManager
+### Table of Contents
 
 -   [add](#add)
 -   [get](#get)
 -   [getAll](#getall)
+
 
 Before using methods you should get first the module from the editor instance, in this way:
 
@@ -10,25 +11,7 @@ Before using methods you should get first the module from the editor instance, i
 var deviceManager = editor.DeviceManager;
 ```
 
-**Parameters**
-
--   `config` **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)** Configurations
-    -   `config.devices` **[Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array).&lt;[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)>=** Default devices (optional, default `[]`)
-
-**Examples**
-
-```javascript
-...
-deviceManager: {
-   devices: [
-     {name: 'Desktop', width: ''}
-     {name: 'Tablet', width: '991px'}
-   ],
-}
-...
-```
-
-# add
+## add
 
 Add new device to the collection. URLs are supposed to be unique
 
@@ -42,12 +25,15 @@ Add new device to the collection. URLs are supposed to be unique
 
 ```javascript
 deviceManager.add('Tablet', '900px');
+deviceManager.add('Tablet2', '900px', {
+ height: '300px',
+ widthMedia: '810px', // the width that will be used for the CSS media
+});
 ```
 
 Returns **Device** Added device
 
-
-# get
+## get
 
 Return device by name
 
@@ -63,7 +49,7 @@ console.log(JSON.stringify(device));
 // {name: 'Tablet', width: '900px'}
 ```
 
-# getAll
+## getAll
 
 Return all devices
 
