@@ -1,4 +1,6 @@
-# Editor
+### Table of Contents
+
+-   [Available Events](#available-events)
 
 -   [getConfig](#getconfig)
 -   [getHtml](#gethtml)
@@ -11,6 +13,7 @@
 -   [setStyle](#setstyle)
 -   [getSelected](#getselected)
 -   [getSelectedToStyle](#getselectedtostyle)
+-   [select](#select)
 -   [setDevice](#setdevice)
 -   [getDevice](#getdevice)
 -   [runCommand](#runcommand)
@@ -18,7 +21,7 @@
 -   [store](#store)
 -   [load](#load)
 -   [getContainer](#getcontainer)
--   [refresh](#refresh)
+-   [setCustomRte](#setcustomrte)
 -   [on](#on)
 -   [off](#off)
 -   [trigger](#trigger)
@@ -31,72 +34,76 @@ You get the Editor instance on init method
 var editor = grapesjs.init({...});
 ```
 
-## Available Events
-    ### Components
+# Available Events
+
+  ## Components
+
 -   `component:add` - Triggered when a new component is added to the editor, the model is passed as an argument to the callback
--   `component:update` - Triggered when a component is, generally, updated (moved, styled, etc.)
--   `component:update:{propertyName}` - Listen any property change
--   `component:styleUpdate` - Triggered when the style of the component is updated
--   `component:styleUpdate:{propertyName}` - Listen for a specific style property change
--   `component:selected` - New component selected
-    ### Blocks
+-   `component:update` - Triggered when a component is updated (moved, styled, etc.), the model is passed as an argument to the callback
+-   `component:update:{propertyName}` - Listen any property change, the model is passed as an argument to the callback
+-   `component:styleUpdate` - Triggered when the style of the component is updated, the model is passed as an argument to the callback
+-   `component:styleUpdate:{propertyName}` - Listen for a specific style property change, the model is passed as an argument to the callback
+-   `component:selected` - New component selected, the selected model is passed as an argument to the callback
+    ## Blocks
 -   `block:add` - New block added
 -   `block:remove` - Block removed
-    ### Assets
+-   `block:drag:start` - Started dragging new block, Event object is passed as an argument
+-   `block:drag:stop` - Block dropped inside canvas, the new model is passed as an argument to the callback
+    ## Assets
 -   `asset:add` - New asset added
 -   `asset:remove` - Asset removed
 -   `asset:upload:start` - Before the upload is started
 -   `asset:upload:end` - After the upload is ended
 -   `asset:upload:error` - On any error in upload, passes the error as an argument
 -   `asset:upload:response` - On upload response, passes the result as an argument
-    ### Keymaps
+    ## Keymaps
 -   `keymap:add` - New keymap added. The new keyamp object is passed as an argument
 -   `keymap:remove` - Keymap removed. The removed keyamp object is passed as an argument
 -   `keymap:emit` - Some keymap emitted, in arguments you get keymapId, shortcutUsed, Event
 -   `keymap:emit:{keymapId}` - `keymapId` emitted, in arguments you get keymapId, shortcutUsed, Event
-    ### Style Manager
+    ## Style Manager
 -   `styleManager:change` - Triggered on style property change from new selected component, the view of the property is passed as an argument to the callback
 -   `styleManager:change:{propertyName}` - As above but for a specific style property
-    ### Storages
+    ## Storages
 -   `storage:start` - Before the storage request is started
 -   `storage:load` - Triggered when something was loaded from the storage, loaded object passed as an argumnet
 -   `storage:store` - Triggered when something is stored to the storage, stored object passed as an argumnet
 -   `storage:end` - After the storage request is ended
 -   `storage:error` - On any error on storage request, passes the error as an argument
-    ### Selectors
+    ## Selectors
 -   `selector:add` - Triggers when a new selector/class is created
-    ### RTE
+    ## RTE
 -   `rte:enable` - RTE enabled. The view, on which RTE is enabled, is passed as an argument
 -   `rte:disable` - RTE disabled. The view, on which RTE is disabled, is passed as an argument
-    ### Commands
+    ## Commands
 -   `run:{commandName}` - Triggered when some command is called to run (eg. editor.runCommand('preview'))
 -   `stop:{commandName}` - Triggered when some command is called to stop (eg. editor.stopCommand('preview'))
-    ### General
+    ## General
 -   `canvasScroll` - Triggered when the canvas is scrolle
 -   `load` - When the editor is loaded
 
 **Parameters**
 
 -   `config` **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)** Configurations
-    -   `config.pluginsOpts` **\[[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)]** Custom options for plugins (optional, default `{}`)
-    -   `config.components` **\[([string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) \| [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)&lt;[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)>)]** HTML string or object of components (optional, default `''`)
-    -   `config.style` **\[([string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) \| [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)&lt;[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)>)]** CSS string or object of rules (optional, default `''`)
-    -   `config.fromElement` **\[[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)]** If true, will fetch HTML and CSS from selected container (optional, default `false`)
-    -   `config.copyPaste` **\[[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)]** Enable/Disable the possibility to copy(ctrl + c) & paste(ctrl + v) components (optional, default `true`)
-    -   `config.undoManager` **\[[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)]** Enable/Disable undo manager (optional, default `true`)
-    -   `config.autorender` **\[[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)]** If true renders editor on init (optional, default `true`)
-    -   `config.noticeOnUnload` **\[[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)]** Enable/Disable alert message before unload the page (optional, default `true`)
-    -   `config.height` **\[[string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)]** Height for the editor container (optional, default `'900px'`)
     -   `config.container` **[string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** ='' Selector for the editor container, eg. '#myEditor'
-    -   `config.storage` **\[[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)]** Storage manager configuration, see the relative documentation (optional, default `{}`)
-    -   `config.styleManager` **\[[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)]** Style manager configuration, see the relative documentation (optional, default `{}`)
-    -   `config.commands` **\[[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)]** Commands configuration, see the relative documentation (optional, default `{}`)
-    -   `config.domComponents` **\[[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)]** Components configuration, see the relative documentation (optional, default `{}`)
-    -   `config.panels` **\[[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)]** Panels configuration, see the relative documentation (optional, default `{}`)
-    -   `config.showDevices` **\[[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)]** If true render a select of available devices inside style manager panel (optional, default `true`)
-    -   `config.defaultCommand` **\[[string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)]** Command to execute when no other command is running (optional, default `'select-comp'`)
-    -   `config.plugins` **\[[Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)]** Array of plugins to execute on start (optional, default `[]`)
-    -   `config.width` **\[[string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)]** Width for the editor container (optional, default `'100%'`)
+    -   `config.components` **([string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) \| [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)&lt;[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)>)** HTML string or object of components (optional, default `''`)
+    -   `config.style` **([string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) \| [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)&lt;[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)>)** CSS string or object of rules (optional, default `''`)
+    -   `config.fromElement` **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** If true, will fetch HTML and CSS from selected container (optional, default `false`)
+    -   `config.copyPaste` **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** Enable/Disable the possibility to copy(ctrl + c) & paste(ctrl + v) components (optional, default `true`)
+    -   `config.undoManager` **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** Enable/Disable undo manager (optional, default `true`)
+    -   `config.autorender` **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** If true renders editor on init (optional, default `true`)
+    -   `config.noticeOnUnload` **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** Enable/Disable alert message before unload the page (optional, default `true`)
+    -   `config.height` **[string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** Height for the editor container (optional, default `'900px'`)
+    -   `config.width` **[string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** Width for the editor container (optional, default `'100%'`)
+    -   `config.storage` **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)** Storage manager configuration, see the relative documentation (optional, default `{}`)
+    -   `config.styleManager` **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)** Style manager configuration, see the relative documentation (optional, default `{}`)
+    -   `config.commands` **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)** Commands configuration, see the relative documentation (optional, default `{}`)
+    -   `config.domComponents` **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)** Components configuration, see the relative documentation (optional, default `{}`)
+    -   `config.panels` **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)** Panels configuration, see the relative documentation (optional, default `{}`)
+    -   `config.showDevices` **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)** If true render a select of available devices inside style manager panel (optional, default `true`)
+    -   `config.defaultCommand` **[string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** Command to execute when no other command is running (optional, default `'select-comp'`)
+    -   `config.plugins` **[Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)** Array of plugins to execute on start (optional, default `[]`)
+    -   `config.pluginsOpts` **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)** Custom options for plugins (optional, default `{}`)
 
 **Examples**
 
@@ -108,37 +115,50 @@ var editor = grapesjs.init({
 });
 ```
 
-# getConfig
+## getConfig
 
 Returns configuration object
 
-Returns **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)**
+**Parameters**
 
-# getHtml
+-   `prop` **[string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)?** Property name
+
+Returns **any** Returns the configuration object or
+ the value of the specified property
+
+## getHtml
 
 Returns HTML built inside canvas
 
+**Parameters**
+
+-   `opts`  
+
 Returns **[string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** HTML string
 
-# getCss
+## getCss
 
 Returns CSS built inside canvas
 
+**Parameters**
+
+-   `opts` **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)** Options (optional, default `{}`)
+
 Returns **[string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** CSS string
 
-# getJs
+## getJs
 
 Returns JS of all components
 
 Returns **[string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** JS string
 
-# getComponents
+## getComponents
 
 Returns components in JSON format object
 
 Returns **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)**
 
-# setComponents
+## setComponents
 
 Set components inside editor's canvas. This method overrides actual components
 
@@ -160,7 +180,7 @@ editor.setComponents({
 
 Returns **this**
 
-# addComponents
+## addComponents
 
 Add components
 
@@ -168,7 +188,7 @@ Add components
 
 -   `components` **([Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)&lt;[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)> | [Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) \| [string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String))** HTML string or components model
 -   `opts` **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)** Options
-    -   `opts.avoidUpdateStyle` **\[[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)]** If the HTML string contains styles,
+    -   `opts.avoidUpdateStyle` **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** If the HTML string contains styles,
         by default, they will be created and, if already exist, updated. When this option
         is true, styles already created will not be updated. (optional, default `false`)
 
@@ -186,13 +206,13 @@ editor.addComponents({
 
 Returns **(Model | [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)&lt;Model>)**
 
-# getStyle
+## getStyle
 
 Returns style in JSON format object
 
 Returns **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)**
 
-# setStyle
+## setStyle
 
 Set style inside editor's canvas. This method overrides actual style
 
@@ -213,13 +233,13 @@ editor.setStyle({
 
 Returns **this**
 
-# getSelected
+## getSelected
 
 Returns selected component, if there is one
 
 Returns **Model**
 
-# getSelectedToStyle
+## getSelectedToStyle
 
 Get a stylable entity from the selected component.
 If you select a component without classes the entity is the Component
@@ -229,7 +249,7 @@ return the corresponding CSS Rule
 
 Returns **Model**
 
-# select
+## select
 
 Select a component
 
@@ -248,7 +268,7 @@ editor.on('block:drag:stop', function(model) {
 
 Returns **this**
 
-# setDevice
+## setDevice
 
 Set device to the editor. If the device exists it will
 change the canvas to the proper width
@@ -265,7 +285,7 @@ editor.setDevice('Tablet');
 
 Returns **this**
 
-# getDevice
+## getDevice
 
 Return the actual active device
 
@@ -279,7 +299,7 @@ console.log(device);
 
 Returns **[string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** Device name
 
-# runCommand
+## runCommand
 
 Execute command
 
@@ -294,9 +314,9 @@ Execute command
 editor.runCommand('myCommand', {someValue: 1});
 ```
 
-Returns **Any** The return is defined by the command
+Returns **any** The return is defined by the command
 
-# stopCommand
+## stopCommand
 
 Stop the command if stop method was provided
 
@@ -311,9 +331,9 @@ Stop the command if stop method was provided
 editor.stopCommand('myCommand', {someValue: 1});
 ```
 
-Returns **Any** The return is defined by the command
+Returns **any** The return is defined by the command
 
-# store
+## store
 
 Store data to the current storage
 
@@ -323,7 +343,7 @@ Store data to the current storage
 
 Returns **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)** Stored data
 
-# load
+## load
 
 Load data from the current storage
 
@@ -333,14 +353,14 @@ Load data from the current storage
 
 Returns **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)** Stored data
 
-# getContainer
+## getContainer
 
 Returns container element. The one which was indicated as 'container'
 on init method
 
 Returns **[HTMLElement](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)**
 
-# setCustomRte
+## setCustomRte
 
 Replace the built-in Rich Text Editor with a custom one.
 
@@ -377,7 +397,7 @@ editor.setCustomRte({
 });
 ```
 
-# on
+## on
 
 Attach event
 
@@ -388,7 +408,7 @@ Attach event
 
 Returns **this**
 
-# off
+## off
 
 Detach event
 
@@ -399,7 +419,7 @@ Detach event
 
 Returns **this**
 
-# trigger
+## trigger
 
 Trigger event
 
@@ -409,7 +429,7 @@ Trigger event
 
 Returns **this**
 
-# render
+## render
 
 Render editor
 
