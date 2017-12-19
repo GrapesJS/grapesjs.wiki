@@ -24,6 +24,7 @@
   * [Css Composer]
   * [Modal]
   * [Rich Text Editor]
+  * [Undo Manager]
 
 [Getting Started]: <https://github.com/artf/grapesjs/wiki>
 [Blocks]: <Blocks>
@@ -47,3 +48,4 @@
 [Modal]: <API-Modal>
 [Replace Rich Text Editor]: <Replace-Rich-Text-Editor>
 [Rich Text Editor]: <API-Rich-Text-Editor>
+[Undo Manager]: <API-Undo-Manager>
