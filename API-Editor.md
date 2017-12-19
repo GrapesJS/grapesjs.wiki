@@ -1,7 +1,8 @@
 ### Table of Contents
 
 -   [Available Events](#available-events)
-
+-   [Components](#components)
+-   [AssetManager](#assetmanager)
 -   [getConfig](#getconfig)
 -   [getHtml](#gethtml)
 -   [getCss](#getcss)
@@ -36,8 +37,7 @@ var editor = grapesjs.init({...});
 
 # Available Events
 
-  ## Components
-
+    ## Components
 -   `component:add` - Triggered when a new component is added to the editor, the model is passed as an argument to the callback
 -   `component:update` - Triggered when a component is updated (moved, styled, etc.), the model is passed as an argument to the callback
 -   `component:update:{propertyName}` - Listen any property change, the model is passed as an argument to the callback
@@ -80,6 +80,8 @@ var editor = grapesjs.init({...});
 -   `stop:{commandName}` - Triggered when some command is called to stop (eg. editor.stopCommand('preview'))
     ## General
 -   `canvasScroll` - Triggered when the canvas is scrolle
+-   `undo` - Undo executed
+-   `redo` - Redo executed
 -   `load` - When the editor is loaded
 
 **Parameters**
@@ -89,7 +91,6 @@ var editor = grapesjs.init({...});
     -   `config.components` **([string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) \| [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)&lt;[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)>)** HTML string or object of components (optional, default `''`)
     -   `config.style` **([string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) \| [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)&lt;[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)>)** CSS string or object of rules (optional, default `''`)
     -   `config.fromElement` **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** If true, will fetch HTML and CSS from selected container (optional, default `false`)
-    -   `config.copyPaste` **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** Enable/Disable the possibility to copy(ctrl + c) & paste(ctrl + v) components (optional, default `true`)
     -   `config.undoManager` **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** Enable/Disable undo manager (optional, default `true`)
     -   `config.autorender` **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** If true renders editor on init (optional, default `true`)
     -   `config.noticeOnUnload` **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** Enable/Disable alert message before unload the page (optional, default `true`)
@@ -114,6 +115,8 @@ var editor = grapesjs.init({
   style: '.txt-red{color: red}',
 });
 ```
+
+## AssetManager
 
 ## getConfig
 
