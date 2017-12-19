@@ -37,7 +37,7 @@ var editor = grapesjs.init({...});
 
 # Available Events
 
-    ## Components
+## Components
 -   `component:add` - Triggered when a new component is added to the editor, the model is passed as an argument to the callback
 -   `component:update` - Triggered when a component is updated (moved, styled, etc.), the model is passed as an argument to the callback
 -   `component:update:{propertyName}` - Listen any property change, the model is passed as an argument to the callback
