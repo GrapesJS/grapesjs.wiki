@@ -6,6 +6,7 @@
 * [Components & JS]
 * [Assets]
 * [Traits]
+* [Storage]
 * [Creating plugins]
 * How to
   * [Replace Rich Text Editor]
@@ -32,6 +33,7 @@
 [Components]: <Components>
 [Components & JS]: <Components-&-JS>
 [Traits]: <Traits>
+[Storage]: <Storage>
 [Creating plugins]: <Creating-plugins>
 [Panels]: <API-Panels>
 [Keymaps]: <API-Keymaps>
