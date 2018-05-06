@@ -11,6 +11,7 @@ The aim of this guide is to show how to setup correctly your storage configurati
 * [Storage API](#storage-api)
   * [Define new storage](#define-new-storage)
   * [Extend storage](#extend-storage)
+  * [Examples](#examples)
 * [Events](#events)
 
 
@@ -162,7 +163,7 @@ The Storage module has also its own [set of API](https://github.com/artf/grapesj
 ### Define new storage
 
 One of the most useful methods of API is the possibility to add new storages. You might think, we have the `local` and `remote` storages, what else do we need, right? Well, let's take as an example the `local` one. As you already know, it relies on [localStorage API] which is really cool and easy to use but one of his specs might be a big limit, by default it has a limited amount of MB to use per site (something around 5MB-10MB, depends on the browser implementation). As an alternative, we can make use of [IndexedDB] which is also quite [well supported](https://caniuse.com/#search=indexedDB) and allows more space usage (each browser implements its own rules, for a better understanding on how browser storage limits work, check [here](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API/Browser_storage_limits_and_eviction_criteria)).
-[IndexedDB configuration](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API/Using_IndexedDB) might be too much verbose for this guide so we decided to create the [grapesjs-indexeddb](https://github.com/artf/grapesjs-indexeddb) plugin, so you can check its source and see how it's implemented. For this guide we gonna see something more simpler but with the same flow, it'll be just a simple javascript object which stores key-value data, not persistent at all but the concept is the same.
+[IndexedDB configuration](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API/Using_IndexedDB) might be too much verbose for this guide so we decided to create the [grapesjs-indexeddb] plugin, so you can check its source and see how it's implemented. For this guide we gonna see something more simpler but with the same flow, it'll be just a simple javascript object which stores key-value data, not persistent at all but the concept is the same.
 
 ```js
 const editor = grapesjs.init({
@@ -251,6 +252,16 @@ editor.StorageManager.add('local', {
 
 
 
+### Examples
+
+Here you can find some of the plugins extending the Storage Manager
+
+* [grapesjs-indexeddb] - Storage wrapper for IndexedDB
+* [grapesjs-firestore] - Storage wrapper for [Cloud Firestore](https://firebase.google.com/docs/firestore)
+
+
+
+
 
 ## Events
 
@@ -287,5 +298,7 @@ editor.on('storage:end:load', (resultObject) => {
 
 
 
+[grapesjs-indexeddb]: <https://github.com/artf/grapesjs-indexeddb>
+[grapesjs-firestore]: <https://github.com/artf/grapesjs-firestore>
 [localStorage API]: <https://developer.mozilla.org/it/docs/Web/API/Window/localStorage>
 [IndexedDB]: <https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API>
