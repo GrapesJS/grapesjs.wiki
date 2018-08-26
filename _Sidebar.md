@@ -1,24 +1,9 @@
 <p align="center"><img src="https://raw.githubusercontent.com/artf/grapesjs/gh-pages/img/grapesjs-logo-2.png" alt="GrapesJS" align="center"/></p>
 
-<p id="box-warning" style="
-    background-color: #e24848;
-    color: white;
-    padding: 5px 10px;
-    margin-bottom: 10px;
-    border-radius: 3px;
-" >
-  This Wiki is not going to be updated anymore. Use:<br/>
+<p>
+  <font size="5" color="red">This Wiki is not going to be updated anymore. Use:</font><br/>
   <a href="https://grapesjs.com/docs" style="color: white;font-weight: bold;">https://grapesjs.com/docs</a>
 </p>
-<style>
-#box-warning {
-  background-color: #e24848;
-  color: white;
-  padding: 5px 10px;
-  margin-bottom: 10px;
-  border-radius: 3px;
-}
-</style>
 
 * [Getting Started]
 * [Blocks]
