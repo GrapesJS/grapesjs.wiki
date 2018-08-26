@@ -1,13 +1,5 @@
-<div style="
-    background-color: #e24848;
-    color: white;
-    padding: 5px 10px;
-    margin-bottom: 10px;
-    border-radius: 3px;
-">
-  This Wiki is not going to be updated anymore. All the documentation has been moved here:<br/>
-  <a href="https://grapesjs.com/docs" style="color: white;font-weight: bold;">https://grapesjs.com/docs</a>
-</div>
+## This Wiki is not going to be updated anymore. All the documentation has been moved here:
+[https://grapesjs.com/docs](https://grapesjs.com/docs)
 
 # Getting started
 

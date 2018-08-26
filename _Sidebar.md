@@ -1,9 +1,7 @@
 <p align="center"><img src="https://raw.githubusercontent.com/artf/grapesjs/gh-pages/img/grapesjs-logo-2.png" alt="GrapesJS" align="center"/></p>
 
-<p>
-  <font size="5" color="red">This Wiki is not going to be updated anymore. Use:</font><br/>
-  <a href="https://grapesjs.com/docs" style="color: white;font-weight: bold;">https://grapesjs.com/docs</a>
-</p>
+### This Wiki is not going to be updated anymore. Use:
+[https://grapesjs.com/docs](https://grapesjs.com/docs)
 
 * [Getting Started]
 * [Blocks]
