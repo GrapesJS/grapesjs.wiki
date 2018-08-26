@@ -1,5 +1,16 @@
 <p align="center"><img src="https://raw.githubusercontent.com/artf/grapesjs/gh-pages/img/grapesjs-logo-2.png" alt="GrapesJS" align="center"/></p>
 
+<div style="
+    background-color: #e24848;
+    color: white;
+    padding: 5px 10px;
+    margin-bottom: 10px;
+    border-radius: 3px;
+">
+  This Wiki is not going to be updated anymore. Use:<br/>
+  <a href="https://grapesjs.com/docs" style="color: white;font-weight: bold;">https://grapesjs.com/docs</a>
+</div>
+
 * [Getting Started]
 * [Blocks]
 * [Components]
