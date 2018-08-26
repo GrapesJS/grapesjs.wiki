@@ -1,5 +1,5 @@
 ## This Wiki is not going to be updated anymore. All the documentation has been moved here:
-[https://grapesjs.com/docs](https://grapesjs.com/docs)
+## [https://grapesjs.com/docs](https://grapesjs.com/docs)
 
 # Getting started
 
